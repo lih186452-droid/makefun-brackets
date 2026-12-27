@@ -4,7 +4,8 @@ import { basename } from 'node:path'
 const input = process.env.INPUT_FILE ?? '/input/' + readdirSync('/input').find(name => name.endsWith('.in'))
 const output = process.env.OUTPUT_FILE ?? '/output/' + basename(input, '.in') + '.out'
 const bytes = readFileSync(input)
-const expected = new Uint8Array(10_800)
+// Reserve one slot per possible bracket so depths above 10,800 still fit.
+const expected = new Uint8Array(40_000)
 let depth = 0
 let valid = true
 // At most 500,000 lines, each producing at most six bytes.
